@@ -6,8 +6,9 @@ export const metadata: Metadata = {
   description:
     "Transform chronic stress, overthinking, and emotional burnout into calm clarity and purposeful living. Join Sahana's live interactive online sessions on stress management, life clarity, and emotional healing.",
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-    apple: [{ url: "/favicon.png", type: "image/png" }],
+    icon: [{ url: "/favicon.png?v=2", type: "image/png" }],
+    shortcut: [{ url: "/favicon.png?v=2", type: "image/png" }],
+    apple: [{ url: "/favicon.png?v=2", type: "image/png" }],
   },
 };
 
