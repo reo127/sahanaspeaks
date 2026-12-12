@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfbf7;
+  --foreground: #172527;
+  --brand-teal: #084449;
+  --brand-teal-deep: #042d31;
+  --brand-teal-soft: #eaf4f4;
+  --brand-crimson: #c60e46;
+  --brand-crimson-hover: #a50a39;
+  --brand-rose-soft: #fcebf0;
+  --brand-gold: #dca11d;
+  --brand-gold-light: #f4d27a;
+  --brand-gold-soft: #fef6df;
+  --brand-cream: #f7f1e8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --font-serif: "Lora", "Iowan Old Style", "Georgia", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 45, 49, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+  .animate-soft-pulse {
+    animation: softPulse 3.6s ease-in-out infinite;
+  }
+}
+
+/* Interactive Shimmer Button Overlay */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-shimmer:hover::after {
+    animation: shimmerSweep 0.85s ease forwards;
+  }
+}
+
+/* Premium Gold Hairline Border Utility */
+.gold-ring-subtle {
+  box-shadow: 0 0 0 1px rgba(220, 161, 29, 0.25),
+    0 20px 50px -20px rgba(8, 68, 73, 0.16);
+}
+
+/* Accessible focus style */
+:focus-visible {
+  outline: 2px solid #c60e46;
+  outline-offset: 2px;
 }
